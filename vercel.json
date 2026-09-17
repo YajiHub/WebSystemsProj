@@ -1,12 +1,9 @@
 {
   "version": 2,
-  "buildCommand": null,
-  "outputDirectory": null,
+  "outputDirectory": "frontend",
   "rewrites": [
     { "source": "/api/v1/(.*)", "destination": "/api/index.js" },
     { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/frontend/(.*)", "destination": "/frontend/$1" },
-    { "source": "/", "destination": "/frontend/index.html" },
-    { "source": "/((?!api|frontend).*)", "destination": "/frontend/$1" }
+    { "source": "/frontend/(.*)", "destination": "/$1" }
   ]
 }
