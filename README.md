@@ -1,104 +1,123 @@
-# Skydash - Free Bootstrap Template
+# Apex DAMS — Enterprise Document Access Management System
 
-Skydash is the latest Bootstrap admin template from BootstrapDash. This template has been meticulously crafted to ensure the best possible experience for developers and users alike. This admin template is super easy to set up, modify and use. The clean design minimizes clutter and improves the overall user experience. Skydash is packed with all the features that fit your needs but not cramped with components you would not even use. It is an excellent fit to build admin panels, e-commerce systems, project management systems, CMS or CRM. It comes with a clean and well-commented code that makes it easy to work with the template. Thus making it an ideal pick for jump-starting your project.
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B%20%2F%208.4-777bb4?logo=php)](https://www.php.net/)
+[![Laravel Framework](https://img.shields.io/badge/Laravel-11.x-ff2d20?logo=laravel)](https://laravel.com/)
+[![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-red)](https://laravel.com/docs/sanctum)
+[![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%2B%20Vanilla%20CSS%20%2B%20ES6-38bdf8)](https://github.com/)
+[![Zero-Config Demo](https://img.shields.io/badge/Demo-GitHub%20Pages%20Ready-10b981)](https://github.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<h1>Demo</h1>
-Click below to check out the live demo.
+An enterprise-grade, clearance-gated Document Access Management System built with a **decoupled dual-adapter architecture**. Features multi-version file lifecycle tracking, cryptographic SHA-256 integrity inspection, 3-tier Role-Based Access Control (RBAC), and immutable security audit trails.
 
-[![N|Solid](preview.jpg)](https://bootstrapdash.com/demo/skydash-free/template/)
+Designed as a premier portfolio centerpiece demonstrating modern backend security engineering, clean architectural decomposition, and a bespoke zero-dependency frontend design system.
 
+---
 
-#### Credits:
+## 🌟 Key Features
 
-- Bootstrap 4
-  
-- Font Awesome
-  
-- jQuery
-  
-- Gulp
-  
-- Chart.js
-  
-- Google Maps
-  
-- Perfect Scrollbar
+### 1. 3-Tier Enterprise Role-Based Access Control (RBAC)
+- **Administrator (Level 5 Clearance)**: Global system oversight, user clearance management, category management, immutable audit log exploration, and permanent trash purge.
+- **Compliance Operator (Level 4 Clearance)**: Regulatory review queue, document flagging/unflagging with audit justification, access log analysis.
+- **Standard User (Level 1–3 Clearance)**: Clearance-scoped document access, drag-and-drop document ingestion, version bumping, and personal disposal archive.
 
+### 2. Full Document Lifecycle & Versioning
+- **Semantic Versioning (`v1`, `v2`, `v3`)**: Every document change tracks version numbers, changelog notes, file sizes, and cryptographic SHA-256 hashes without overwriting previous versions.
+- **In-Browser Document Previewer**: Sandboxed PDF inspection and high-resolution image preview modal with version history timeline.
+- **Preserved Original Filename Streaming**: Secure download pipeline streaming bytes with sanitized original filenames rather than internal disk hashes.
+- **Two-Stage Disposal Lifecycle**: User soft-delete to trash with instant restoration or role-gated permanent purge.
 
+### 3. Comprehensive Security Hardening
+- **SQL Injection Immunity**: Procedural `mysqli_real_escape_string` queries completely replaced by parameterized PDO queries via Laravel Eloquent ORM.
+- **Remote Code Execution (RCE) Defense**: Uploaded files stored on a private disk outside the public web root (`storage/app/documents`) with non-executable permissions.
+- **MIME & Magic-Byte Verification**: Server-side validation via PHP `finfo` against strict allowlists, preventing file extension spoofing.
+- **Authentication & Rate Limiting**: Token-based authentication using Laravel Sanctum with route-level rate limiting.
 
-#### Browser Support:
+### 4. Evaluator & Recruiter Showcase UX
+- **1-Click Role Switcher Widget**: Instantly test the interface as **Elena Vance** (Admin L5), **Marcus Chen** (Operator L4), or **Sophia Reyes** (User L2) to observe real-time clearance filtering.
+- **Dual-Mode Adapter**: Runs completely standalone on **GitHub Pages** via LocalStorage mock persistence, or connects live to the Laravel 11 REST API.
+- **Architecture & Security Tour Drawer**: Built-in slide-out panel breaking down legacy vs. modern code diffs, architectural decisions, and security checklists.
 
-- Chrome (latest)
-  
-- FireFox (latest)
-  
-- Safari (latest)
+---
 
-- Opera (latest)
+## 🏛️ System Architecture
 
-- IE10+
+```
++---------------------------------------------------------------------------------+
+|                         DECOUPLED FRONTEND CLIENT                                |
+|        (Plain HTML5 Semantic Markup + Modern Vanilla CSS + Native ES Modules)   |
+|                                                                                 |
+|   [Quick Role Switcher]   [Connection Badge]   [Recruiter Architecture Drawer]  |
+|   [Explorer: Grid/Table]  [Document Preview]   [Upload/Versioning Modal]        |
++---------------------------------------------------------------------------------+
+                                         |
+                    +--------------------+--------------------+
+                    |                                         |
+                    v                                         v
+   +---------------------------------+       +---------------------------------+
+   |      Live API Client Adapter    |       |       Mock Store Adapter        |
+   |      (Fetch + Bearer Token)     |       |    (LocalStorage + Demo Data)   |
+   +---------------------------------+       +---------------------------------+
+                    |                                         |
+                    v                                         v
+   +---------------------------------+       +---------------------------------+
+   |      Laravel 11 REST API        |       |        GitHub Pages Demo        |
+   |   (PHP 8.2+, Sanctum, RBAC)     |       |  (Instant recruiter inspection  |
+   |   Eloquent ORM / SQLite / MySQL |       |    zero server setup needed)    |
+   +---------------------------------+       +---------------------------------+
+```
 
+---
 
-#### License Information:
+## 🚀 Quick Start Guide
 
-Skydash is released under MIT license. Skydash is a free Bootstrap 4 admin template developed from BootstrapDash. Feel free to download it, use it, share it, get creative with it.
+### Option A: Instant Client Demo (Zero Backend Required)
+The `frontend/` directory is 100% self-contained with no build steps or `node_modules` required:
+```bash
+# Serve frontend locally using PHP or any static web server
+php -S 127.0.0.1:8080 -t frontend
+```
+Visit `http://localhost:8080` in your browser. All features (role switching, upload, versioning, preview) work interactively out of the box using client storage.
 
-#### How to use Skydash?
+### Option B: Full-Stack with Laravel 11 Backend
+```bash
+# 1. Navigate to backend and install dependencies
+cd backend
+composer install
 
--Install node-gyp package. If you don’t know the installation steps, please click [here](https://github.com/nodejs/node-gyp)
+# 2. Run migrations and seed database with demo personas
+php artisan migrate:fresh --seed
 
-- Click the Clone or Download button in GitHub and download as a ZIP file or you can enter the command git clone https://github.com/BootstrapDash/skydash-free-bootstrap-admin-template.git in your terminal to get a copy of this template.
-  
--  After the files have been downloaded you will get a folder with all the required files
+# 3. Start Laravel development server
+php artisan serve
+```
+Backend API will be live at `http://127.0.0.1:8000/api/v1`.
 
--   Open your terminal (Run as Administrator). You can install all the dependencies in the template by running the command npm install. All the required files are in the node modules. If you didn't run with admin authorities, you can see errors.
-  
-- Find the file named index.html, check what components you need. Open the file in a text editor and you can start editing.
+### Option C: Docker Containerization
+```bash
+# Launch both backend and frontend with Docker Compose
+docker compose up -d
+```
 
--  Now that your project has now kick-started, all you need to do now is to code, code, and code to your heart's content.
+---
 
-#### How to Contribute?:
+## 🧪 Automated Testing
 
-We love your contributions and we welcome them wholeheartedly. We believe the more the merrier. To contribute make sure you have Node.js and npm installed. Now run the command gulp --version. If the command returns with the Gulp version number, it means you have Gulp installed. If not you need to run the command npm install --global gulp-cli to install Gulp.
+Run the feature test suite covering authentication, RBAC clearance gates, document versioning, upload validation, and audit logging:
+```bash
+cd backend
+php artisan test
+```
 
+---
 
-#### Next
+## 📦 Legacy Migration Command
+If migrating from an existing school deployment of `dams_db`:
+```bash
+php artisan dms:import-legacy --database=dams_db --username=root
+```
+Preserves existing users, categories, documents, and historical access logs into the versioned Eloquent schema.
 
-After Gulp has been installed, follow the steps below to contribute.
+---
 
-- Fork and clone the repo.
-  
-- Run the command npm install to install all the dependencies.
-  
-- Enter the command gulp serve. This will open Skydash in your default browser.
-  
-- Make your valuable contribution.
-  
-- Submit a pull request.
-
-
-### More from BootstrapDash
-Here are some of our most popular templates:
-
-- [StarAdmin Free Bootstrap Admin Template](https://github.com/BootstrapDash/StarAdmin-Free-Bootstrap-Admin-Template)
-- [PurpleAdmin Free Admin Template](https://github.com/BootstrapDash/PurpleAdmin-Free-Admin-Template)
-- [MajesticAdmin Free Bootstrap Admin Template](https://github.com/BootstrapDash/MajesticAdmin-Free-Bootstrap-Admin-Template)
-  
-### Like what you see?
-Please leave a star on our GitHub repo.
-Submit bugs and help us improve Corona Angular!
-Find us on 
-- [Twitter](https://twitter.com/bootstrapdash?lang=en), 
-- [Facebook](https://www.facebook.com/bootstrapdash/), 
-- [Instagram](https://www.instagram.com/bootstrapdash/?hl=en),
-- [Behance](https://www.behance.net/bootstrapdash),
-- [Pinterest](https://www.pinterest.com/bootstrapdash/),
-- [Dribbble](https://dribbble.com/bootstrapdash),
-- [LinkedIn](https://in.linkedin.com/in/bootstrapdash)
-
-
-#### Go Premium!!
-
-Do you need a template with more features and functionalities? Get more with our collection of premium templates with more plugins, eye-catching animations, UI components, and sample pages all fitting together with a high-quality design. Visit https://www.bootstrapdash.com for more admin templates.
-
-Check out the premium version of [Skydash Bootstrap admin template](https://www.bootstrapdash.com/product/skydash-admin-template/)
+## 📄 License
+Released under the [MIT License](LICENSE).

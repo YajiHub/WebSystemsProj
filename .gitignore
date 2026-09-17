@@ -48,3 +48,24 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Local environment & secrets
+.env
+.env.*
+*.local
+
+# Personal specs & AI prompts (never commit to portfolio repo)
+docs/SPECIFICATION.md
+docs/superpowers/
+.agents/
+*AGENTS.md
+
+# Backend temporary files & vendor
+backend/.env
+backend/vendor/
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/database/database.sqlite
+

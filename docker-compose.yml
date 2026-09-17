@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    image: php:8.4-cli-alpine
+    container_name: dams-backend
+    working_dir: /var/www/backend
+    volumes:
+      - ./backend:/var/www/backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=sqlite
+    command: >
+      sh -c "php artisan migrate --graceful --seed && php artisan serve --host=0.0.0.0 --port=8000"
+
+  frontend:
+    image: nginx:alpine
+    container_name: dams-frontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
